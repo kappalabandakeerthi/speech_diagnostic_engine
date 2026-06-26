@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Diagnostic Engine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🎙️ Speech Diagnostic Engine</h1>
+                <p>Advanced Speech Analysis & Speaker Diarization</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-card">
+                    <div class="upload-icon">📁</div>
+                    <h2>Upload Audio File</h2>
+                    <p>Drag and drop your audio file or click to select</p>
+                    
+                    <form id="uploadForm">
+                        <div class="file-input-wrapper">
+                            <input 
+                                type="file" 
+                                id="audioFile" 
+                                name="audio" 
+                                accept=".wav,.mp3,.m4a,.flac,.ogg"
+                                required
+                            >
+                            <label for="audioFile" class="file-label">
+                                Choose File
+                            </label>
+                        </div>
+                        
+                        <div class="file-info" id="fileInfo" style="display:none;">
+                            <p>Selected: <strong id="fileName"></strong></p>
+                            <p>Size: <strong id="fileSize"></strong></p>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" id="analyzeBtn">
+                            <span class="btn-icon">⚡</span> Analyze Audio
+                        </button>
+                    </form>
+                    
+                    <p class="supported-formats">
+                        Supported: WAV, MP3, M4A, FLAC, OGG (Max 1GB)
+                    </p>
+                </div>
+            </section>
+
+            <!-- Processing Logs -->
+            <section class="logs-section" id="logsSection" style="display:none;">
+                <div class="logs-card">
+                    <h3>📊 Processing Logs</h3>
+                    <div class="logs-container" id="logsContainer">
+                        <div class="log-entry">Initializing...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div class="spinner" id="spinner" style="display:none;">
+                <div class="spinner-ring"></div>
+                <p>Processing your audio file...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message" id="errorMessage" style="display:none;">
+                <strong>Error:</strong>
+                <p id="errorText"></p>
+            </div>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display:none;">
+                <!-- Summary Statistics -->
+                <div class="summary-card">
+                    <h2>📈 Summary Statistics</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">Total Speakers</span>
+                            <span class="summary-value" id="totalSpeakers">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Duration</span>
+                            <span class="summary-value" id="duration">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Primary Language</span>
+                            <span class="summary-value" id="primaryLanguage">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Avg Pitch</span>
+                            <span class="summary-value" id="avgPitch">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Avg Energy</span>
+                            <span class="summary-value" id="avgEnergy">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Table -->
+                <div class="table-card">
+                    <h2>📋 Detailed Results</h2>
+                    <div class="table-wrapper">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Start (s)</th>
+                                    <th>End (s)</th>
+                                    <th>Speaker</th>
+                                    <th>Language</th>
+                                    <th>Original Transcript</th>
+                                    <th>English Translation</th>
+                                    <th>Pitch (Hz)</th>
+                                    <th>Energy</th>
+                                    <th>Gender</th>
+                                    <th>Age Group</th>
+                                    <th>Confidence</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="downloadJSON()">
+                        📥 Download JSON
+                    </button>
+                    <button class="btn btn-secondary" onclick="downloadCSV()">
+                        📥 Download CSV
+                    </button>
+                    <button class="btn btn-secondary" onclick="location.reload()">
+                        🔄 Analyze Another File
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Speech Diagnostic Engine v1.0 | Production Ready</p>
+            <p>Powered by Whisper, Pyannote, and Librosa</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+        
